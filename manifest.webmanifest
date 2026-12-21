@@ -1,0 +1,13 @@
+{
+  "name": "Pi Network Dashboard",
+  "short_name": "Pi Dashboard",
+  "description": "Independent Pi Network community dashboard preview",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080b19",
+  "theme_color": "#080b19",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
