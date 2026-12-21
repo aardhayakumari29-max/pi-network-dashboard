@@ -12,6 +12,8 @@ An independent, mobile-first community dashboard starter.
 - `index.html` — page structure and Pi SDK script include.
 - `styles.css` — responsive visual design.
 - `app.js` — safe client-side SDK detection and status messaging.
+- `manifest.webmanifest` and `icon.svg` — installable app metadata and original icon.
+- `PRIVACY.md` and `SECURITY.md` — preview privacy and security guidance.
 
 ## Important next steps
 1. Deploy using HTTPS.
