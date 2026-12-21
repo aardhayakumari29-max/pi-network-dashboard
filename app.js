@@ -26,6 +26,10 @@
   }
 
   connect?.addEventListener("click", async () => {
+    if (!apiBase) {
+      setStatus("Pi sign-in backend is not hosted yet. This preview cannot verify an account until the backend is deployed and configured.");
+      return;
+    }
     if (!initPi() || typeof window.Pi.authenticate !== "function") {
       setStatus("Pi sign-in is available inside Pi Browser. This browser preview cannot start authentication.");
       return;
