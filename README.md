@@ -22,3 +22,16 @@ An independent, mobile-first community dashboard starter.
 4. Only then enable Pi sign-in and display verified account information.
 
 This repository is not an official Pi Network product. Do not add wallet passphrase collection or private-key handling.
+
+## GitHub Pages deployment (manual; not published yet)
+
+A manual GitHub Actions workflow is prepared at `.github/workflows/pages.yml`.
+It does not deploy automatically on commits.
+
+To publish the static preview:
+1. In GitHub, open **Settings → Pages** for this repository.
+2. Set the build/deployment source to **GitHub Actions** and save.
+3. Open **Actions → Deploy Pi Network Dashboard to GitHub Pages**.
+4. Run workflow only after reviewing the public preview and approving publication.
+
+The site is not published by this repository change alone. Pi authentication still requires a secure backend and the exact HTTPS redirect URI in the Pi Developer Portal.
