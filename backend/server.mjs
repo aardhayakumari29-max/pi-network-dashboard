@@ -49,6 +49,7 @@ const server = createServer(async (req, res) => {
   if (now - entry.start > 60_000) { entry.start = now; entry.count = 0; }
   entry.count += 1;
   rate.set(ip, entry);
+  if (rate.size > 5000) rate.delete(rate.keys().next().value);
   if (entry.count > 20) return send(res, 429, { error: "Too many attempts. Try again shortly." }, origin);
 
   const auth = req.headers.authorization || "";
