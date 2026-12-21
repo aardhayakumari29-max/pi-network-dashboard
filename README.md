@@ -15,6 +15,11 @@ An independent, mobile-first community dashboard starter.
 - `manifest.webmanifest` and `icon.svg` — installable app metadata and original icon.
 - `PRIVACY.md` and `SECURITY.md` — preview privacy and security guidance.
 
+## Pi sign-in backend
+- A Node.js verification service is in `backend/`; it validates the Pi access token with the official `/v2/me` endpoint.
+- GitHub Pages cannot run Node.js. The backend must be hosted separately, and `config.js` must contain that backend's HTTPS origin before sign-in can work.
+- No Server API Key or wallet secret is required for `/me` verification. Never commit secrets.
+
 ## Important next steps
 1. Deploy using HTTPS.
 2. Add the exact deployed HTTPS URL as the Pi Developer Portal redirect URI.
