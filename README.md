@@ -21,11 +21,25 @@ An independent, mobile-first community dashboard starter.
 - GitHub Pages cannot run Node.js. The backend must be hosted separately, and `config.js` must contain that backend's HTTPS origin before sign-in can work.
 - No Server API Key or wallet secret is required for `/me` verification. Never commit secrets.
 
+## Backend hosting (free prototype)
+A Render Blueprint is prepared in `render.yaml`. To review and create the free backend service, use the button below. Render will show the resources and settings before you confirm creation.
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/aardhayakumari29-max/pi-network-dashboard)
+
+Before confirming in Render:
+1. Confirm the service uses the **Free** plan.
+2. Confirm the service is named `pi-network-dashboard-api` and uses the Blueprint in this repository.
+3. Set `ALLOWED_ORIGIN` to the exact HTTPS origin of the frontend after it has been published (no trailing slash). Do not guess this value.
+4. Review Render's free-plan limitations: services may spin down after 15 minutes of inactivity and may take about a minute to wake.
+5. If provider rules require an adult's consent or account ownership, have a parent/guardian handle the account step. Do not bypass age or consent requirements.
+
+The backend is not live until the owner completes the provider's confirmation and the first deploy succeeds. After deployment, test `/health` and then configure `PI_DASHBOARD_API_BASE` in `config.js` with the exact backend HTTPS origin.
+
 ## Important next steps
 1. Review and approve publication of the static preview before running the manual Pages workflow.
-2. Choose and approve a separate HTTPS host for the Node.js backend; GitHub Pages cannot run it.
+2. Create the separate HTTPS backend service using the Render Blueprint above.
 3. Set the backend's `ALLOWED_ORIGIN` to the exact Pages origin and set `PI_DASHBOARD_API_BASE` in `config.js` to the backend HTTPS origin.
-4. Test Pi sign-in inside Pi Browser. The backend verifies the access token with `GET /v2/me`; no Server API Key is needed for this endpoint.
+4. Test Pi sign-in inside Pi Browser.
 
 This repository is not an official Pi Network product. Do not add wallet passphrase collection or private-key handling.
 
@@ -38,6 +52,6 @@ To publish the static preview:
 1. In GitHub, open **Settings → Pages** for this repository.
 2. Set the build/deployment source to **GitHub Actions** and save.
 3. Open **Actions → Deploy Pi Network Dashboard to GitHub Pages**.
-4. Run workflow only after reviewing the public preview and approving publication.
+4. Run the workflow only after reviewing the public preview and approving publication.
 
-The site is not published by this repository change alone. Pi authentication remains incomplete until the separate backend is deployed and its URL is configured. Do not publish until reviewed and approved.
+The site is not published by the repository change alone. Pi authentication remains incomplete until the separate backend is deployed and its URL is configured.
