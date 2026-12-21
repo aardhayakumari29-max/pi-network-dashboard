@@ -1,18 +1,8 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090b1a"><title>Pi Network Dashboard</title>
-<style>
-:root{color-scheme:dark;--bg:#090b1a;--panel:#171b35;--line:#30365d;--violet:#9078ff;--cyan:#60e4df;--muted:#aeb5d2}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0,#292153 0,transparent 42%),var(--bg);color:#f7f7ff;font:16px system-ui,sans-serif}
-header,main{max-width:920px;margin:auto;padding:24px 18px}.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700}h1{font-size:clamp(30px,7vw,46px);margin:10px 0}p{color:var(--muted);line-height:1.55}.notice{padding:15px;border:1px solid #6254a3;background:#1c1a39;border-radius:16px;margin:10px 0 18px;font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}.card{background:linear-gradient(145deg,#1b2040,#12162a);border:1px solid var(--line);border-radius:20px;padding:20px}.label{color:var(--muted);font-size:13px}.value{font-size:24px;font-weight:750;margin-top:12px}.small{color:var(--muted);font-size:12px;margin-top:8px}.foot{text-align:center;color:#9299b9;font-size:12px;padding:30px 12px}
-</style></head>
-<body><header><div class="eyebrow">INDEPENDENT COMMUNITY PROJECT</div><h1>Pi Network Dashboard</h1><p>A simple, mobile-friendly dashboard starter for the Pi ecosystem.</p></header>
-<main><div class="notice">Preview mode · Values shown here are placeholders, not live Pi price, wallet balance, or mining data. Never enter your wallet passphrase or private key.</div>
-<div class="grid">
-<section class="card"><div class="label">Network</div><div class="value">Pi Testnet</div><div class="small">Development environment</div></section>
-<section class="card"><div class="label">Account</div><div class="value">Not connected</div><div class="small">Authentication setup pending</div></section>
-<section class="card"><div class="label">Dashboard</div><div class="value">Starter</div><div class="small">Live data is not connected yet</div></section>
-</div><p class="foot">Independent project · Not an official Pi Network application</p></main></body></html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080b19"><meta name="description" content="Independent Pi Network community dashboard starter."><title>Pi Network Dashboard</title><link rel="stylesheet" href="styles.css"><script src="https://sdk.minepi.com/pi-sdk.js"></script></head>
+<body><header class="wrap"><div class="topline"><div class="brand"><div class="mark" aria-hidden="true">π</div><div><div class="eyebrow">COMMUNITY PROJECT</div><strong>PI NETWORK</strong></div></div><span class="pill">TESTNET PREVIEW</span></div><h1>Your Pi ecosystem,<br>in one view.</h1><p>A clean starting point for a mobile-first community dashboard.</p></header>
+<main class="wrap"><div class="notice"><strong>Preview data only.</strong> This page does not show live Pi price, wallet balance, mining rate, or KYC results. Never enter a wallet passphrase or private key here.</div>
+<div class="grid"><section class="card"><div class="label">NETWORK ENVIRONMENT</div><div class="value">Pi Testnet</div><div class="sub">Sandbox configuration</div></section><section class="card"><div class="label">ACCOUNT CONNECTION</div><div class="value">Not connected</div><div class="sub">Secure sign-in setup pending</div></section><section class="card"><div class="label">LIVE DATA</div><div class="value">Not available</div><div class="sub">No unverified figures displayed</div></section></div>
+<section class="section"><h2>Account connection</h2><div class="actions"><button class="btn" id="connect-button" type="button">Check Pi sign-in</button><button class="btn secondary" id="refresh-button" type="button">Refresh status</button></div><p class="status" id="connection-status" role="status" aria-live="polite" style="margin-top:12px">Checking Pi SDK…</p></section>
+<section class="section"><h2>Safety first</h2><p class="status">This is an independent community project, not an official Pi Network app. Authentication must be verified on a secure server before account data is displayed.</p></section>
+</main><footer class="wrap footer">Independent project · No wallet passphrase collection · Not affiliated with Pi Network</footer><script src="app.js" defer></script></body></html>
