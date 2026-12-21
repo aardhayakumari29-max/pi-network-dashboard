@@ -1,5 +1,6 @@
 (() => {
   const status = document.querySelector("#connection-status");
+  const apiBase = String(window.PI_DASHBOARD_API_BASE || "").replace(/\/$/, "");
   const connect = document.querySelector("#connect-button");
   const refresh = document.querySelector("#refresh-button");
   const account = document.querySelector("#account-name");
@@ -35,7 +36,7 @@
     try {
       const auth = await window.Pi.authenticate(["username"], () => {});
       if (!auth?.accessToken) throw new Error("Pi did not return an access token.");
-      const response = await fetch("/api/auth/verify", {
+      const response = await fetch(`${apiBase}/api/auth/verify`, {
         method: "POST",
         headers: { Authorization: `Bearer ${auth.accessToken}`, Accept: "application/json" }
       });
