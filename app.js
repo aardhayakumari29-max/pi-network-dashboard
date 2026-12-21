@@ -2,26 +2,59 @@
   const status = document.querySelector("#connection-status");
   const connect = document.querySelector("#connect-button");
   const refresh = document.querySelector("#refresh-button");
+  const account = document.querySelector("#account-name");
   const setStatus = (message) => { if (status) status.textContent = message; };
   const piReady = () => Boolean(window.Pi && typeof window.Pi.init === "function");
-  if (piReady()) {
-    try {
+  let initialized = false;
+
+  function initPi() {
+    if (!piReady()) return false;
+    if (!initialized) {
       window.Pi.init({ version: "2.0", sandbox: true });
-      setStatus("Pi SDK detected · Testnet sandbox is enabled. Sign-in verification still needs the secure backend.");
-    } catch (_) {
-      setStatus("Pi SDK loaded, but initialization did not complete. Check the app configuration.");
+      initialized = true;
     }
-  } else {
-    setStatus("Preview mode · Open this site inside the Pi Browser after secure hosting and app setup.");
+    return true;
   }
-  connect?.addEventListener("click", () => {
-    if (!piReady()) {
-      setStatus("Pi sign-in is not available in this browser preview. Use Pi Browser after HTTPS hosting is configured.");
+
+  try {
+    setStatus(initPi()
+      ? "Pi SDK detected · Testnet sandbox is enabled. Sign-in is ready for backend verification."
+      : "Preview mode · Open this site in Pi Browser after HTTPS hosting.");
+  } catch {
+    setStatus("Pi SDK could not initialize. Check the Pi Browser and app configuration.");
+  }
+
+  connect?.addEventListener("click", async () => {
+    if (!initPi() || typeof window.Pi.authenticate !== "function") {
+      setStatus("Pi sign-in is available inside Pi Browser. This browser preview cannot start authentication.");
       return;
     }
-    setStatus("Pi SDK is ready. Authentication is not enabled until the server-side token verification endpoint is added.");
+    connect.disabled = true;
+    if (account) account.textContent = "Verifying…";
+    setStatus("Waiting for Pi sign-in approval…");
+    try {
+      const auth = await window.Pi.authenticate(["username"], () => {});
+      if (!auth?.accessToken) throw new Error("Pi did not return an access token.");
+      const response = await fetch("/api/auth/verify", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${auth.accessToken}`, Accept: "application/json" }
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || result.verified !== true) {
+        throw new Error(result.error || "Server-side verification is not configured yet.");
+      }
+      if (account) account.textContent = result.username;
+      setStatus("Verified with Pi Platform API. Your access token is not saved in this browser.");
+    } catch (error) {
+      if (account) account.textContent = "Not connected";
+      setStatus(error?.message || "Sign-in was cancelled or could not be completed.");
+    } finally {
+      connect.disabled = false;
+    }
   });
+
   refresh?.addEventListener("click", () => {
-    setStatus("Dashboard checked · No live network or wallet data is connected yet.");
+    if (account && account.textContent !== "Not connected") account.textContent = "Not connected";
+    setStatus("Status refreshed · No wallet balance, price, mining rate, or KYC data is connected.");
   });
 })();
