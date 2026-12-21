@@ -11,7 +11,8 @@ An independent, mobile-first community dashboard starter.
 ## Files
 - `index.html` — page structure and Pi SDK script include.
 - `styles.css` — responsive visual design.
-- `app.js` — safe client-side SDK detection and status messaging.
+- `app.js` — Pi sign-in flow that sends the access token to the verification backend.
+- `config.js` — backend URL configuration.
 - `manifest.webmanifest` and `icon.svg` — installable app metadata and original icon.
 - `PRIVACY.md` and `SECURITY.md` — preview privacy and security guidance.
 
@@ -21,10 +22,10 @@ An independent, mobile-first community dashboard starter.
 - No Server API Key or wallet secret is required for `/me` verification. Never commit secrets.
 
 ## Important next steps
-1. Deploy using HTTPS.
-2. Add the exact deployed HTTPS URL as the Pi Developer Portal redirect URI.
-3. Implement a server-side authentication callback/token verification using the official Pi Platform API and a server-side secret stored in environment variables.
-4. Only then enable Pi sign-in and display verified account information.
+1. Review and approve publication of the static preview before running the manual Pages workflow.
+2. Choose and approve a separate HTTPS host for the Node.js backend; GitHub Pages cannot run it.
+3. Set the backend's `ALLOWED_ORIGIN` to the exact Pages origin and set `PI_DASHBOARD_API_BASE` in `config.js` to the backend HTTPS origin.
+4. Test Pi sign-in inside Pi Browser. The backend verifies the access token with `GET /v2/me`; no Server API Key is needed for this endpoint.
 
 This repository is not an official Pi Network product. Do not add wallet passphrase collection or private-key handling.
 
@@ -39,4 +40,4 @@ To publish the static preview:
 3. Open **Actions → Deploy Pi Network Dashboard to GitHub Pages**.
 4. Run workflow only after reviewing the public preview and approving publication.
 
-The site is not published by this repository change alone. Pi authentication still requires a secure backend and the exact HTTPS redirect URI in the Pi Developer Portal.
+The site is not published by this repository change alone. Pi authentication remains incomplete until the separate backend is deployed and its URL is configured. Do not publish until reviewed and approved.
