@@ -24,17 +24,17 @@
     <div class="notice"><strong>Preview data only.</strong> This dashboard does not show live Pi price, wallet balance, mining rate, or KYC results. Never enter a wallet passphrase or private key here.</div>
     <div class="grid">
       <section class="card"><div class="label">NETWORK ENVIRONMENT</div><div class="value">Pi Testnet</div><div class="sub">Sandbox configuration</div></section>
-      <section class="card"><div class="label">ACCOUNT CONNECTION</div><div class="value" id="account-name">Not connected</div><div class="sub">Pi sign-in · server verified</div></section>
+      <section class="card"><div class="label">ACCOUNT CONNECTION</div><div class="value" id="account-name">Not connected</div><div class="sub">Pi sign-in · server verification required</div></section>
       <section class="card"><div class="label">LIVE DATA</div><div class="value">Not available</div><div class="sub">No unverified figures displayed</div></section>
     </div>
     <section class="section">
       <h2>Account connection</h2>
       <div class="actions"><button class="btn" id="connect-button" type="button">Sign in with Pi</button><button class="btn secondary" id="refresh-button" type="button">Refresh status</button></div>
-      <p class="status" id="connection-status" role="status" aria-live="polite" style="margin-top:12px">Checking Pi SDK…</p>
+      <p class="status connection-status" id="connection-status" role="status" aria-live="polite">Checking Pi SDK…</p>
     </section>
     <section class="section"><h2>Safety first</h2><p class="status">Independent community project, not an official Pi Network app. Your Pi access token is verified by the backend and is not saved by this page. Never share a wallet passphrase or private key.</p></section>
   </main>
-  <footer class="wrap footer">Independent project · No wallet passphrase collection · Not affiliated with Pi Network</footer>
+  <footer class="wrap footer">Independent project · No wallet passphrase collection · Not affiliated with Pi Network<br><a href="PRIVACY.md">Privacy</a> · <a href="SECURITY.md">Security</a> · <a href="https://developers.minepi.com/docs/authenticate-user/Authentication" target="_blank" rel="noopener noreferrer">Pi developer documentation</a></footer>
   <script src="config.js"></script>
   <script src="app.js" defer></script>
 </body>
