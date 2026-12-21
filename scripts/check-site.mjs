@@ -5,7 +5,7 @@ const errors = [];
 const html = readFileSync("index.html", "utf8");
 const manifestText = readFileSync("manifest.webmanifest", "utf8");
 
-for (const asset of ["styles.css", "app.js", "manifest.webmanifest", "icon.svg"]) {
+for (const asset of ["styles.css", "app.js", "manifest.webmanifest", "icon.svg", "config.js"]) {
   if (!existsSync(resolve(asset))) errors.push(`Missing required asset: ${asset}`);
 }
 for (const match of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
