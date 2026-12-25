@@ -13,7 +13,7 @@
       throw new Error("Pi SDK नहीं मिला। इस पेज को Pi Browser में खोलें।");
     }
     if (!initPromise) {
-      initPromise = Promise.resolve(window.Pi.init({ version: "2.0", sandbox: true }));
+      initPromise = Promise.resolve(window.Pi.init({ version: "2.0", sandbox: false }));
     }
     await initPromise;
     if (typeof window.Pi.authenticate !== "function") {
