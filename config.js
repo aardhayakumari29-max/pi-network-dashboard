@@ -1,4 +1,3 @@
-// Leave empty for same-origin API hosting.
-// For a separately hosted backend, set its HTTPS origin here.
-// Example: window.PI_DASHBOARD_API_BASE = "https://api.example.com";
-window.PI_DASHBOARD_API_BASE = "";
+// Backend API origin for the deployed Render service.
+// Keep this URL in sync with the Render service URL.
+window.PI_DASHBOARD_API_BASE = "https://pi-network-dashboard-api.onrender.com";
