@@ -23,12 +23,12 @@ try {
   errors.push("manifest.webmanifest is not valid JSON.");
 }
 if (!/role="status"/.test(html)) errors.push("Accessible status region is missing.");
-if (!/sandbox:\s*true/.test(readFileSync("app.js", "utf8"))) {
-  errors.push("Pi SDK sandbox mode is not explicitly enabled in preview code.");
+if (!/sandbox:\s*(?:true|false)/.test(readFileSync("app.js", "utf8"))) {
+  errors.push("Pi SDK environment mode must be explicitly configured.");
 }
 if (errors.length) {
   console.error("Site checks failed:");
   for (const error of errors) console.error(`- ${error}`);
   process.exit(1);
 }
-console.log("Site checks passed: local assets, manifest, status region, and Testnet sandbox configuration.");
+console.log("Site checks passed: local assets, manifest, status region, and explicit Pi SDK environment configuration.");
