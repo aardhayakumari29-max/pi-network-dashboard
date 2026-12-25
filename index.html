@@ -32,6 +32,31 @@
       <div class="actions"><button class="btn" id="connect-button" type="button">Sign in with Pi</button><button class="btn secondary" id="refresh-button" type="button">Refresh status</button></div>
       <p class="status connection-status" id="connection-status" role="status" aria-live="polite">Checking Pi SDK…</p>
     </section>
+    <section class="section">
+      <h2>Network overview</h2>
+      <div class="info-grid">
+        <article class="info-card"><span class="info-icon">◈</span><h3>Testnet sandbox</h3><p>This preview is configured for Pi Testnet, not Mainnet transactions.</p><span class="mini-tag">SANDBOX</span></article>
+        <article class="info-card"><span class="info-icon">⌁</span><h3>API service</h3><p>The backend responds successfully. Account verification still depends on the Pi Platform and allowed-origin setup.</p><a href="https://pi-network-dashboard-api.onrender.com/health" target="_blank" rel="noopener noreferrer">Check API health ↗</a></article>
+        <article class="info-card"><span class="info-icon">▤</span><h3>Account data</h3><p>No account details are shown until Pi sign-in is completed and verified by the backend.</p><span class="mini-tag muted-tag">NOT CONNECTED</span></article>
+      </div>
+    </section>
+    <section class="section">
+      <h2>Dashboard guide</h2>
+      <div class="guide-list">
+        <div class="guide-item"><span class="step">01</span><div><h3>Open in Pi Browser</h3><p>Use Pi Browser for Pi SDK authentication. A normal browser can show this preview but may not support Pi sign-in.</p></div></div>
+        <div class="guide-item"><span class="step">02</span><div><h3>Connect securely</h3><p>Sign-in should request only the basic username scope. The backend must verify the access token with Pi Platform.</p></div></div>
+        <div class="guide-item"><span class="step">03</span><div><h3>Review the status</h3><p>Only verified account information may appear here. Wallet balances, mining rates and KYC results are not part of this preview.</p></div></div>
+      </div>
+    </section>
+    <section class="section">
+      <h2>Useful resources</h2>
+      <div class="resource-grid">
+        <a class="resource-link" href="https://developers.minepi.com/docs/" target="_blank" rel="noopener noreferrer"><span>Pi developer docs</span><b>↗</b></a>
+        <a class="resource-link" href="https://pi-network-dashboard-api.onrender.com/" target="_blank" rel="noopener noreferrer"><span>Dashboard API status</span><b>↗</b></a>
+        <a class="resource-link" href="PRIVACY.md"><span>Privacy information</span><b>↗</b></a>
+        <a class="resource-link" href="SECURITY.md"><span>Security information</span><b>↗</b></a>
+      </div>
+    </section>
     <section class="section"><h2>Safety first</h2><p class="status">Independent community project, not an official Pi Network app. Your Pi access token is verified by the backend and is not saved by this page. Never share a wallet passphrase or private key.</p></section>
   </main>
   <footer class="wrap footer">Independent project · No wallet passphrase collection · Not affiliated with Pi Network<br><a href="PRIVACY.md">Privacy</a> · <a href="SECURITY.md">Security</a> · <a href="https://developers.minepi.com/docs/authenticate-user/Authentication" target="_blank" rel="noopener noreferrer">Pi developer documentation</a></footer>
