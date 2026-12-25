@@ -43,15 +43,12 @@ The backend is not live until the owner completes the provider's confirmation an
 
 This repository is not an official Pi Network product. Do not add wallet passphrase collection or private-key handling.
 
-## GitHub Pages deployment (manual; not published yet)
+## GitHub Pages deployment (automatic)
 
-A manual GitHub Actions workflow is prepared at `.github/workflows/pages.yml`.
-It does not deploy automatically on commits.
+The workflow at `.github/workflows/pages.yml` deploys the static site whenever a commit reaches the `main` branch, and can also be run manually from GitHub Actions.
 
-To publish the static preview:
-1. In GitHub, open **Settings → Pages** for this repository.
-2. Set the build/deployment source to **GitHub Actions** and save.
-3. Open **Actions → Deploy Pi Network Dashboard to GitHub Pages**.
-4. Run the workflow only after reviewing the public preview and approving publication.
+The latest deployment for commit `1a7777db56a228d3ecf79608eb8d3414374666d4` completed successfully. The public preview is available at:
 
-The site is not published by the repository change alone. Pi authentication remains incomplete until the separate backend is deployed and its URL is configured.
+https://aardhayakumari29-max.github.io/pi-network-dashboard/
+
+Pi authentication still depends on the separately hosted backend, its exact `ALLOWED_ORIGIN` setting, and the Pi Developer Portal Sandbox configuration. A successful Pages deployment alone does not prove that Pi sign-in works.
