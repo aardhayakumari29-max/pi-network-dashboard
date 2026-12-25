@@ -40,8 +40,13 @@
       setStatus("Pi SDK शुरू हो रहा है…");
       await initPi();
       setStatus("Pi sign-in approval का इंतज़ार है…");
-      const auth = await window.Pi.authenticate(["username"], (payment) => {
-        console.warn("Unexpected incomplete payment:", payment?.identifier || "unknown");
+      const auth = await new Promise((resolve, reject) => {
+        const timeoutId = setTimeout(() => {
+          reject(new Error("Pi approval screen नहीं खुली। Developer Portal में इस वेबसाइट का App URL verify होना चाहिए; फिर इसे Pi Browser से खोलें।"));
+        }, 20000);
+        window.Pi.authenticate(["username"], (payment) => {
+          console.warn("Unexpected incomplete payment:", payment?.identifier || "unknown");
+        }).then(resolve, reject).finally(() => clearTimeout(timeoutId));
       });
       if (!auth?.accessToken) throw new Error("Pi से sign-in token नहीं मिला। दोबारा कोशिश करें।");
       setStatus("Server पर account verification चल रही है…");
