@@ -5,61 +5,70 @@
   const refresh = document.querySelector("#refresh-button");
   const account = document.querySelector("#account-name");
   const setStatus = (message) => { if (status) status.textContent = message; };
-  const piReady = () => Boolean(window.Pi && typeof window.Pi.init === "function");
-  let initialized = false;
+  let initPromise = null;
+  let busy = false;
 
-  function initPi() {
-    if (!piReady()) return false;
-    if (!initialized) {
-      window.Pi.init({ version: "2.0", sandbox: true });
-      initialized = true;
+  async function initPi() {
+    if (!window.Pi || typeof window.Pi.init !== "function") {
+      throw new Error("Pi SDK नहीं मिला। इस पेज को Pi Browser में खोलें।");
     }
-    return true;
+    if (!initPromise) {
+      initPromise = Promise.resolve(window.Pi.init({ version: "2.0", sandbox: true }));
+    }
+    await initPromise;
+    if (typeof window.Pi.authenticate !== "function") {
+      throw new Error("Pi sign-in उपलब्ध नहीं है। Pi Browser और Developer Portal app setup जाँचें।");
+    }
   }
 
-  try {
-    setStatus(initPi()
-      ? "Pi SDK detected · Testnet sandbox is enabled. Sign-in is ready for backend verification."
-      : "Preview mode · Open this site in Pi Browser after HTTPS hosting.");
-  } catch {
-    setStatus("Pi SDK could not initialize. Check the Pi Browser and app configuration.");
-  }
+  (async () => {
+    try {
+      await initPi();
+      setStatus("Pi SDK तैयार है। Pi Browser में साइन-इन शुरू किया जा सकता है।");
+    } catch (error) {
+      setStatus(error?.message || "Pi SDK अभी तैयार नहीं है।");
+    }
+  })();
 
   connect?.addEventListener("click", async () => {
-    if (!apiBase) {
-      setStatus("Pi sign-in backend is not hosted yet. This preview cannot verify an account until the backend is deployed and configured.");
-      return;
-    }
-    if (!initPi() || typeof window.Pi.authenticate !== "function") {
-      setStatus("Pi sign-in is available inside Pi Browser. This browser preview cannot start authentication.");
-      return;
-    }
-    connect.disabled = true;
-    if (account) account.textContent = "Verifying…";
-    setStatus("Waiting for Pi sign-in approval…");
+    if (busy) return;
+    busy = true;
+    if (connect) connect.disabled = true;
+    if (account) account.textContent = "Connecting…";
     try {
-      const auth = await window.Pi.authenticate(["username"], () => {});
-      if (!auth?.accessToken) throw new Error("Pi did not return an access token.");
+      if (!apiBase) throw new Error("Verification server URL सेट नहीं है।");
+      setStatus("Pi SDK शुरू हो रहा है…");
+      await initPi();
+      setStatus("Pi sign-in approval का इंतज़ार है…");
+      const auth = await window.Pi.authenticate(["username"], (payment) => {
+        console.warn("Unexpected incomplete payment:", payment?.identifier || "unknown");
+      });
+      if (!auth?.accessToken) throw new Error("Pi से sign-in token नहीं मिला। दोबारा कोशिश करें।");
+      setStatus("Server पर account verification चल रही है…");
       const response = await fetch(`${apiBase}/api/auth/verify`, {
         method: "POST",
-        headers: { Authorization: `Bearer ${auth.accessToken}`, Accept: "application/json" }
+        headers: {
+          Authorization: `Bearer ${auth.accessToken}`,
+          Accept: "application/json"
+        }
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok || result.verified !== true) {
-        throw new Error(result.error || "Server-side verification is not configured yet.");
+        throw new Error(result.error || "Pi account verification पूरी नहीं हुई।");
       }
-      if (account) account.textContent = result.username;
-      setStatus("Verified with Pi Platform API. Your access token is not saved in this browser.");
+      if (account) account.textContent = result.username || "Verified";
+      setStatus("Pi Platform से account verify हो गया। इस पेज पर access token सेव नहीं किया गया।");
     } catch (error) {
       if (account) account.textContent = "Not connected";
-      setStatus(error?.message || "Sign-in was cancelled or could not be completed.");
+      setStatus(error?.message || "Sign-in रद्द हुआ या पूरा नहीं हो सका।");
     } finally {
-      connect.disabled = false;
+      busy = false;
+      if (connect) connect.disabled = false;
     }
   });
 
   refresh?.addEventListener("click", () => {
-    if (account && account.textContent !== "Not connected") account.textContent = "Not connected";
-    setStatus("Status refreshed · No wallet balance, price, mining rate, or KYC data is connected.");
+    if (account) account.textContent = "Not connected";
+    setStatus("Status refresh हुआ। Live balance, Pi price, mining rate और KYC data इस preview में उपलब्ध नहीं हैं।");
   });
 })();
