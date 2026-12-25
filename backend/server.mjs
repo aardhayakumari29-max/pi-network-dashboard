@@ -36,6 +36,15 @@ const server = createServer(async (req, res) => {
   }
 
   const url = new URL(req.url || "/", "http://localhost");
+  if (req.method === "GET" && url.pathname === "/") {
+    return send(res, 200, {
+      ok: true,
+      service: "pi-network-dashboard-api",
+      status: "running",
+      message: "Pi Network Dashboard API is online.",
+      endpoints: { health: "GET /health", piSignInVerification: "POST /api/auth/verify" }
+    }, origin);
+  }
   if (req.method === "GET" && url.pathname === "/health") {
     return send(res, 200, { ok: true, service: "pi-auth-verifier" }, origin);
   }
